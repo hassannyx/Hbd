@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Azola</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: black;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  .center {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+  }
+  .cake {
+    width: 200px; height: 150px;
+    background: linear-gradient(to top, #ffb3b3 0%, #ff8080 100%);
+    border-radius: 20px 20px 10px 10px;
+    position: relative;
+    margin: 0 auto;
+  }
+  .candle {
+    width: 10px; height: 40px;
+    background: #FFD700;
+    position: absolute;
+    top: -40px;
+    left: 50%; transform: translateX(-50%);
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  .flame {
+    width: 0; height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-bottom: 15px solid orange;
+    position: absolute;
+    top: -15px; left: -5px;
+    display: none;
+    animation: flicker 0.2s infinite alternate;
+  }
+  @keyframes flicker {
+    0% { transform: scale(1) translateY(0); opacity:1; }
+    50% { transform: scale(1.1) translateY(-2px); opacity:0.8; }
+    100% { transform: scale(0.9) translateY(2px); opacity:1; }
+  }
+  .text-top {
+    font-size: 32px;
+    margin-bottom: 10px;
+    display: none;
+  }
+  .text-bottom {
+    font-size: 24px;
+    margin-top: 10px;
+    display: none;
+  }
+  .emoji {
+    position: absolute;
+    font-size: 24px;
+    animation: fall 4s linear forwards;
+  }
+  @keyframes fall {
+    0% { top: -50px; }
+    100% { top: 100vh; }
+  }
+  .envelope {
+    width: 150px; height: 100px;
+    background: white;
+    position: absolute;
+    top: -150px; left: 50%;
+    transform: translateX(-50%);
+    border-radius: 10px;
+    cursor: pointer;
+    display: none;
+    border: 2px solid #ff80aa;
+  }
+  .envelope.opened {
+    height: 200px;
+    border-radius: 12px;
+    padding: 15px;
+    background: #ffe6f0;
+    color: black;
+    font-size: 18px;
+    line-height: 1.4;
+  }
+  .lights {
+    position: absolute;
+    width: 100%; height: 100%;
+    top:0; left:0;
+    pointer-events:none;
+  }
+  .light {
+    position: absolute;
+    width: 6px; height: 6px;
+    background: #FFD700;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: blink 1s infinite alternate;
+  }
+  @keyframes blink {
+    0% { opacity:0.2; transform: scale(1);}
+    50% { opacity:1; transform: scale(1.5);}
+    100% { opacity:0.2; transform: scale(1);}
+  }
+</style>
+</head>
+<body>
+<div class="lights" id="lights"></div>
+<div class="center">
+  <div class="text-top" id="textTop">Happy Birthday</div>
+  <div class="cake" id="cake">
+    <div class="candle" id="candle">
+      <div class="flame" id="flame"></div>
+    </div>
+  </div>
+  <div class="text-bottom" id="textBottom">Azola 🫂🎉</div>
+</div>
+<div class="envelope" id="envelope">
+  ميلادُكِ فلكٌ يحدثُ مرّةً،<br>
+  وفيه خُلقتِ أجملَ امرأةٍ،<br>
+  ميلادُكِ يومٌ، وبعينَيَّ سنةٌ،<br>
+  وما غيرُكِ في يومِ ميلادِكِ حسنةٌ.<br><br>
+  هنيئًا لكِ العيدُ الذي أنتِ عيدُه،<br>
+  وأنتِ من فيضِ البهاءِ تزيدُه،<br>
+  وإنّي إذا أهدى لكِ غيري وردةً،<br>
+  سأهديكِ قلبًا، أنتِ فيهِ وريدُه.<br><br>
+  الموقر زوجك حسن
+</div>
+
+<audio id="music" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+<script>
+const candle = document.getElementById('candle');
+const flame = document.getElementById('flame');
+const textTop = document.getElementById('textTop');
+const textBottom = document.getElementById('textBottom');
+const lightsContainer = document.getElementById('lights');
+const envelope = document.getElementById('envelope');
+const music = document.getElementById('music');
+
+function createLights(){
+  for(let i=0;i<50;i++){
+    const l=document.createElement('div');
+    l.className='light';
+    l.style.left=Math.random()*100+'%';
+    l.style.top=Math.random()*100+'%';
+    l.style.animationDuration=(0.5+Math.random()*1.5)+'s';
+    lightsContainer.appendChild(l);
+  }
+}
+
+function createEmoji(){
+  const emojis=['🎉','🎂','🎁','🫂','🎀','🎇','🎆'];
+  for(let i=0;i<30;i++){
+    const e=document.createElement('div');
+    e.className='emoji';
+    e.style.left=Math.random()*window.innerWidth+'px';
+    e.style.animationDelay=(Math.random()*3)+'s';
+    e.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    document.body.appendChild(e);
+  }
+}
+
+candle.addEventListener('click',()=>{
+  flame.style.display='block';
+  textTop.style.display='block';
+  textBottom.style.display='block';
+  music.play();
+  createLights();
+  setTimeout(()=>{ createEmoji(); },5000);
+  setTimeout(()=>{ envelope.style.display='block'; envelope.style.top='50%'; envelope.style.transform='translate(-50%,-50%)'; },10000);
+});
+
+envelope.addEventListener('click',()=>{
+  envelope.classList.add('opened');
+});
+</script>
+</body>
+</html>
